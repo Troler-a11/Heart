@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Landing</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #0d0d0d;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+        #terminal {
+            text-align: center;
+            z-index: 10;
+            transition: opacity 0.5s;
+        }
+        .status {
+            color: #ff3366;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            text-shadow: 0 0 10px rgba(255, 51, 102, 0.5);
+        }
+        .btn {
+            background: transparent;
+            border: 2px solid #ff3366;
+            color: #ff3366;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(255, 51, 102, 0.2);
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: #ff3366;
+            color: #fff;
+            box-shadow: 0 0 25px rgba(255, 51, 102, 0.7);
+            transform: scale(1.05);
+        }
+        .particle {
+            position: absolute;
+            color: #ff3366;
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            user-select: none;
+            pointer-events: none;
+            text-shadow: 0 0 8px rgba(255, 51, 102, 0.8);
+            opacity: 0;
+            transition: transform 2s cubic-bezier(0.1, 0.8, 0.3, 1), opacity 1.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="terminal">
+        <div class="status">[system] Initializing heart.PROTOCOL_v2.0...</div>
+        <button class="btn" onclick="startAnimation()">DECRYPT MESSAGE</button>
+    </div>
+
+    <script>
+        const words = ["I love you", "Love you", "Кохаю", "Тільки ти", "Forever"];
+        const totalParticles = 180; 
+
+        function startAnimation() {
+            document.getElementById('terminal').style.opacity = '0';
+            setTimeout(() => document.getElementById('terminal').style.display = 'none', 500);
+
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+
+            for (let i = 0; i < totalParticles; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.innerText = words[Math.floor(Math.random() * words.length)];
+                
+                particle.style.left = `${centerX}px`;
+                particle.style.top = `${centerY}px`;
+                document.body.appendChild(particle);
+
+                // Математична формула серця (Cardioid)
+                const t = (i / totalParticles) * 2 * Math.PI;
+                const scale = 16; 
+                const x = scale * 16 * Math.sin(t) ** 3;
+                const y = -scale * (13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+
+                // Випадковий розліт на початку
+                const randomX = (Math.random() - 0.5) * 200;
+                const randomY = (Math.random() - 0.5) * 200;
+                particle.style.transform = `translate(${randomX}px, ${randomY}px) scale(0.5)`;
+
+                // Анімація збору в серце
+                setTimeout(() => {
+                    particle.style.opacity = '1';
+                    particle.style.transform = `translate(${x}px, ${y}px) scale(${0.8 + Math.random() * 0.4})`;
+                }, 100 + i * 5); 
+            }
+        }
+    </script>
+</body>
+</html>
